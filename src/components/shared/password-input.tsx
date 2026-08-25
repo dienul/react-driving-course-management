@@ -22,6 +22,8 @@ export function PasswordInput({
         type="button"
         className="absolute top-0 right-0 flex size-12 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-[-4px] focus-visible:outline-ring"
         aria-label={isVisible ? 'Sembunyikan kata sandi' : 'Tampilkan kata sandi'}
+        aria-pressed={isVisible}
+        disabled={props.disabled}
         onClick={() => setIsVisible((value) => !value)}
       >
         {isVisible ? (

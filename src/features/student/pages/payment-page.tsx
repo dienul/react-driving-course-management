@@ -151,7 +151,7 @@ export function PaymentPage() {
         description="Pilih metode pembayaran untuk mengaktifkan paket kursus Anda."
       />
 
-      <form className="mt-7 space-y-5" onSubmit={onSubmit} noValidate>
+      <form className="mt-7 space-y-5 pb-20 lg:pb-0" onSubmit={onSubmit} noValidate>
         <Card className="gap-0">
           <CardContent>
             <div className="flex flex-wrap items-start justify-between gap-3">
@@ -249,7 +249,12 @@ export function PaymentPage() {
               </div>
             ) : null}
 
-            <Button className="mt-6 w-full" size="lg" disabled={paymentMutation.isPending}>
+            <div className="fixed inset-x-0 bottom-[calc(5.1rem+env(safe-area-inset-bottom))] z-30 border-t border-border/75 bg-surface/95 px-4 py-3 backdrop-blur-xl lg:static lg:mt-6 lg:border-0 lg:bg-transparent lg:p-0 lg:backdrop-blur-none">
+              <Button
+                className="mx-auto flex w-full max-w-xl lg:max-w-none"
+                size="lg"
+                disabled={paymentMutation.isPending}
+              >
               {paymentMutation.isPending ? (
                 <>
                   <LoaderCircleIcon className="animate-spin" aria-hidden="true" />
@@ -261,7 +266,8 @@ export function PaymentPage() {
                   <ArrowRightIcon aria-hidden="true" />
                 </>
               )}
-            </Button>
+              </Button>
+            </div>
 
             <p className="mt-4 flex items-center justify-center gap-2 text-xs text-muted-foreground">
               <ShieldCheckIcon className="size-4 text-success" aria-hidden="true" />

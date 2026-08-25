@@ -22,7 +22,7 @@ export function MobileHeader({ configuration, pageTitle }: MobileHeaderProps) {
   return (
     <header
       aria-label={`Header mobile ${configuration.label}`}
-      className="sticky top-0 z-30 border-b border-border/65 bg-background/95 px-4 pt-3 pb-3 backdrop-blur-xl md:px-7 lg:hidden"
+      className="sticky top-0 z-30 border-b border-border/65 bg-background/95 px-4 pt-[max(0.75rem,env(safe-area-inset-top))] pb-3 backdrop-blur-xl md:px-7 lg:hidden"
     >
       <div className="flex min-h-12 items-center justify-between gap-3">
         <Link

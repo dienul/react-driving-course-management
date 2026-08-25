@@ -19,13 +19,20 @@ import {
 } from '@/constants/routes'
 import { AdminAvailabilityDetailPage } from '@/features/admin/pages/admin-availability-detail-page'
 import { AdminAvailabilityPage } from '@/features/admin/pages/admin-availability-page'
+import { AdminCertificateDetailPage } from '@/features/admin/pages/admin-certificate-detail-page'
+import { AdminCertificatesPage } from '@/features/admin/pages/admin-certificates-page'
 import { AdminCurriculumPage } from '@/features/admin/pages/admin-curriculum-page'
 import { AdminDashboardPage } from '@/features/admin/pages/admin-dashboard-page'
 import { AdminEnrollmentDetailPage } from '@/features/admin/pages/admin-enrollment-detail-page'
 import { AdminEnrollmentsPage } from '@/features/admin/pages/admin-enrollments-page'
 import { AdminGroupPage } from '@/features/admin/pages/admin-group-page'
+import { AdminInvoiceDetailPage } from '@/features/admin/pages/admin-invoice-detail-page'
+import { AdminInvoicesPage } from '@/features/admin/pages/admin-invoices-page'
 import { AdminPackagesPage } from '@/features/admin/pages/admin-packages-page'
+import { AdminPaymentDetailPage } from '@/features/admin/pages/admin-payment-detail-page'
+import { AdminPaymentsPage } from '@/features/admin/pages/admin-payments-page'
 import { AdminRescheduleSessionPage } from '@/features/admin/pages/admin-reschedule-session-page'
+import { AdminReviewsPage } from '@/features/admin/pages/admin-reviews-page'
 import { AdminStudentDetailPage } from '@/features/admin/pages/admin-student-detail-page'
 import { AdminStudentsPage } from '@/features/admin/pages/admin-students-page'
 import { AdminTrainerDetailPage } from '@/features/admin/pages/admin-trainer-detail-page'
@@ -107,6 +114,10 @@ const adminSectionItems: NavigationItem[] = [
       adminRoutes.availability,
       adminRoutes.trainingSessions,
       adminRoutes.enrollments,
+      adminRoutes.payments,
+      adminRoutes.invoices,
+      adminRoutes.reviews,
+      adminRoutes.certificates,
     ].some((path) => path === item.path),
 )
 
@@ -320,6 +331,34 @@ export const portalRouteGroups: RouteObject[] = [
           {
             path: 'enrollments/:id',
             element: <AdminEnrollmentDetailPage />,
+          },
+          {
+            path: 'payments',
+            element: <AdminPaymentsPage />,
+          },
+          {
+            path: 'payments/:id',
+            element: <AdminPaymentDetailPage />,
+          },
+          {
+            path: 'invoices',
+            element: <AdminInvoicesPage />,
+          },
+          {
+            path: 'invoices/:id',
+            element: <AdminInvoiceDetailPage />,
+          },
+          {
+            path: 'reviews',
+            element: <AdminReviewsPage />,
+          },
+          {
+            path: 'certificates',
+            element: <AdminCertificatesPage />,
+          },
+          {
+            path: 'certificates/:id',
+            element: <AdminCertificateDetailPage />,
           },
           {
             path: 'people',

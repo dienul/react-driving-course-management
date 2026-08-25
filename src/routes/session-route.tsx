@@ -30,5 +30,32 @@ export function SessionRoute() {
     })
   }, [location.pathname, navigate])
 
+  useEffect(() => {
+    let wasOffline = !navigator.onLine
+
+    function announceOffline() {
+      wasOffline = true
+      toast.warning('Koneksi internet terputus. Periksa jaringan Anda.', {
+        id: 'network-status',
+        duration: Infinity,
+      })
+    }
+
+    function announceOnline() {
+      if (!wasOffline) return
+      wasOffline = false
+      toast.success('Koneksi internet kembali tersedia.', { id: 'network-status' })
+    }
+
+    if (wasOffline) announceOffline()
+    window.addEventListener('offline', announceOffline)
+    window.addEventListener('online', announceOnline)
+
+    return () => {
+      window.removeEventListener('offline', announceOffline)
+      window.removeEventListener('online', announceOnline)
+    }
+  }, [])
+
   return <Outlet />
 }

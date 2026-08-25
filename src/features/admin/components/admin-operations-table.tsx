@@ -127,6 +127,16 @@ export function AdminOperationsTable<T>({
                       return (
                         <th
                           key={header.id}
+                          scope="col"
+                          aria-sort={
+                            header.column.getCanSort()
+                              ? sorted === 'asc'
+                                ? 'ascending'
+                                : sorted === 'desc'
+                                  ? 'descending'
+                                  : 'none'
+                              : undefined
+                          }
                           className="px-4 py-4 text-left text-xs font-bold tracking-wide whitespace-nowrap text-muted-foreground uppercase"
                         >
                           {header.isPlaceholder ? null : header.column.getCanSort() ? (

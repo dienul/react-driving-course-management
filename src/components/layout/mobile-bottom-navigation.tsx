@@ -1,4 +1,4 @@
-import { motion } from 'motion/react'
+import { motion, useReducedMotion } from 'motion/react'
 import { Link, useLocation } from 'react-router'
 
 import { isNavigationItemActive } from '@/lib/navigation'
@@ -13,6 +13,7 @@ export function MobileBottomNavigation({
   configuration,
 }: MobileBottomNavigationProps) {
   const location = useLocation()
+  const shouldReduceMotion = useReducedMotion()
 
   return (
     <nav
@@ -38,9 +39,17 @@ export function MobileBottomNavigation({
             >
               {isActive ? (
                 <motion.span
-                  layoutId={`${configuration.role}-mobile-navigation-indicator`}
+                  layoutId={
+                    shouldReduceMotion
+                      ? undefined
+                      : `${configuration.role}-mobile-navigation-indicator`
+                  }
                   className="absolute inset-x-1 top-0 h-8 rounded-xl bg-secondary"
-                  transition={{ duration: 0.22, ease: 'easeOut' }}
+                  transition={
+                    shouldReduceMotion
+                      ? { duration: 0 }
+                      : { duration: 0.22, ease: 'easeOut' }
+                  }
                   aria-hidden="true"
                 />
               ) : null}

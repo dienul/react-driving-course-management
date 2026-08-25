@@ -122,6 +122,18 @@ export function getAdminEnrollmentRoute(id: number) {
   return `${adminRoutes.enrollments}/${id}`
 }
 
+export function getAdminPaymentRoute(id: number) {
+  return `${adminRoutes.payments}/${id}`
+}
+
+export function getAdminInvoiceRoute(id: number) {
+  return `${adminRoutes.invoices}/${id}`
+}
+
+export function getAdminCertificateRoute(id: number) {
+  return `${adminRoutes.certificates}/${id}`
+}
+
 export const portalRoutes = {
   STUDENT: studentRoutes.dashboard,
   TRAINER: trainerRoutes.dashboard,

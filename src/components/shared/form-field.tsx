@@ -1,3 +1,4 @@
+import { cloneElement, isValidElement } from 'react'
 import type { PropsWithChildren } from 'react'
 
 import { Label } from '@/components/ui/label'
@@ -21,6 +22,21 @@ export function FormField({
   label,
   optional = false,
 }: FormFieldProps) {
+  const describedBy = error
+    ? `${id}-error`
+    : description
+      ? `${id}-description`
+      : undefined
+  const accessibleChildren = isValidElement<{
+    'aria-describedby'?: string
+    'aria-invalid'?: boolean
+  }>(children)
+    ? cloneElement(children, {
+        'aria-describedby': children.props['aria-describedby'] ?? describedBy,
+        'aria-invalid': children.props['aria-invalid'] ?? (error ? true : undefined),
+      })
+    : children
+
   return (
     <div className={cn('space-y-2', className)}>
       <Label htmlFor={id}>
@@ -32,7 +48,7 @@ export function FormField({
         ) : null}
       </Label>
 
-      {children}
+      {accessibleChildren}
 
       {error ? (
         <p id={`${id}-error`} className="text-xs text-destructive" role="alert">

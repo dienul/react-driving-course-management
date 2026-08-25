@@ -11,6 +11,12 @@ function Toaster(props: ToasterProps) {
   return (
     <Sonner
       position="top-right"
+      visibleToasts={3}
+      mobileOffset={{
+        top: 'calc(env(safe-area-inset-top, 0px) + 0.75rem)',
+        right: '0.75rem',
+        left: '0.75rem',
+      }}
       expand
       icons={{
         success: <CheckCircle2Icon className="size-4 text-success" />,

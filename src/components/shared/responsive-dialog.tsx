@@ -37,10 +37,13 @@ export function ResponsiveDialog({
     document.body.style.overflow = 'hidden'
 
     const timer = window.setTimeout(() => {
-      const initialFocus = dialogRef.current?.querySelector<HTMLElement>(
-        '[data-dialog-initial-focus]',
-      )
-      initialFocus?.focus()
+      const dialog = dialogRef.current
+      const initialFocus =
+        dialog?.querySelector<HTMLElement>('[data-dialog-initial-focus]') ??
+        dialog?.querySelector<HTMLElement>(focusableSelector)
+
+      if (initialFocus) initialFocus.focus()
+      else dialog?.focus()
     }, 0)
 
     function handleKeyDown(event: KeyboardEvent) {
@@ -60,7 +63,10 @@ export function ResponsiveDialog({
       const first = focusable[0]
       const last = focusable.at(-1)!
 
-      if (event.shiftKey && document.activeElement === first) {
+      if (!dialogRef.current.contains(document.activeElement)) {
+        event.preventDefault()
+        first.focus()
+      } else if (event.shiftKey && document.activeElement === first) {
         event.preventDefault()
         last.focus()
       } else if (!event.shiftKey && document.activeElement === last) {
@@ -84,7 +90,10 @@ export function ResponsiveDialog({
   return createPortal(
     <div className="fixed inset-0 z-60 flex items-end justify-center sm:items-center sm:p-5">
       <button
+        type="button"
         aria-label="Tutup dialog"
+        aria-hidden="true"
+        tabIndex={-1}
         className="absolute inset-0 bg-foreground/45 backdrop-blur-[2px]"
         onClick={() => onOpenChange(false)}
       />
@@ -92,11 +101,12 @@ export function ResponsiveDialog({
       <div
         ref={dialogRef}
         role="dialog"
+        tabIndex={-1}
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={description ? descriptionId : undefined}
         className={cn(
-          'relative max-h-[88vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border border-border/80 bg-surface px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:px-7 sm:py-7',
+          'relative max-h-[88dvh] w-full max-w-lg overscroll-contain overflow-y-auto rounded-t-3xl border border-border/80 bg-surface px-5 pt-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl sm:rounded-3xl sm:px-7 sm:py-7',
           className,
         )}
       >
@@ -121,7 +131,7 @@ export function ResponsiveDialog({
           </div>
           <button
             aria-label="Tutup dialog"
-            className="flex size-9 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
+            className="flex size-11 shrink-0 items-center justify-center rounded-xl text-muted-foreground transition-colors hover:bg-muted hover:text-foreground"
             onClick={() => onOpenChange(false)}
           >
             <XIcon className="size-4" aria-hidden="true" />

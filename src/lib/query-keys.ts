@@ -61,6 +61,11 @@ export const adminKeys = {
   enrollments: () => [...adminKeys.all, 'enrollments'] as const,
   enrollment: (id: number) => [...adminKeys.enrollments(), id] as const,
   payments: () => [...adminKeys.all, 'payments'] as const,
+  payment: (id: number) => [...adminKeys.payments(), id] as const,
   invoices: () => [...adminKeys.all, 'invoices'] as const,
+  invoice: (id: number) => [...adminKeys.invoices(), id] as const,
+  reviews: (trainerId?: number) =>
+    [...adminKeys.all, 'reviews', trainerId ?? 'all'] as const,
   certificates: () => [...adminKeys.all, 'certificates'] as const,
+  certificate: (id: number) => [...adminKeys.certificates(), id] as const,
 }

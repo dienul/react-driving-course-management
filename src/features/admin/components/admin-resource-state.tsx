@@ -8,7 +8,12 @@ import { Skeleton } from '@/components/ui/skeleton'
 
 export function AdminPageSkeleton({ rows = 4 }: { rows?: number }) {
   return (
-    <div role="status" aria-label="Memuat data administrator">
+    <div
+      role="status"
+      aria-label="Memuat data administrator"
+      aria-busy="true"
+      aria-live="polite"
+    >
       <Skeleton className="h-7 w-52" />
       <Skeleton className="mt-3 h-4 w-full max-w-md" />
       <div className="mt-7 space-y-3">
@@ -16,6 +21,7 @@ export function AdminPageSkeleton({ rows = 4 }: { rows?: number }) {
           <Skeleton key={index} className="h-19 rounded-2xl" />
         ))}
       </div>
+      <span className="sr-only">Sedang memuat data administrator.</span>
     </div>
   )
 }
@@ -28,7 +34,7 @@ export function AdminErrorState({
   retry: () => void
 }) {
   return (
-    <Card className="border-destructive/20 bg-destructive/5">
+    <Card role="alert" className="border-destructive/20 bg-destructive/5">
       <CardContent className="flex flex-col items-center py-10 text-center">
         <CircleAlertIcon className="size-8 text-destructive" aria-hidden="true" />
         <h2 className="mt-4 font-bold">Data belum dapat dimuat</h2>

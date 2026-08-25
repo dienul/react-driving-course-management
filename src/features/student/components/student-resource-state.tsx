@@ -43,7 +43,7 @@ export function StudentErrorState({
   retry: () => void
 }) {
   return (
-    <Card className="border-destructive/20 bg-destructive/5">
+    <Card role="alert" className="border-destructive/20 bg-destructive/5">
       <CardContent className="flex flex-col items-center px-5 py-10 text-center">
         <CircleAlertIcon className="size-8 text-destructive" aria-hidden="true" />
         <h2 className="mt-4 font-bold">Data belum dapat dimuat</h2>
@@ -60,7 +60,7 @@ export function StudentErrorState({
 
 export function StudentPageSkeleton({ cards = 3 }: { cards?: number }) {
   return (
-    <div aria-label="Memuat data" role="status">
+    <div aria-label="Memuat data siswa" aria-busy="true" aria-live="polite" role="status">
       <Skeleton className="h-7 w-44" />
       <Skeleton className="mt-3 h-4 w-full max-w-md" />
       <div className="mt-7 grid gap-4 md:grid-cols-2 xl:grid-cols-3">
