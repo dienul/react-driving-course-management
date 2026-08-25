@@ -15,9 +15,27 @@ export const studentRoutes = {
   progress: '/student/progress',
   profile: '/student/profile',
   packages: '/student/packages',
+  checkout: '/student/checkout',
+  payments: '/student/payments',
   invoices: '/student/invoices',
   certificates: '/student/certificates',
 } as const
+
+export function getStudentPackageRoute(id: number) {
+  return `${studentRoutes.packages}/${id}`
+}
+
+export function getStudentPaymentRoute(id: number) {
+  return `${studentRoutes.payments}/${id}`
+}
+
+export function getStudentPaymentSuccessRoute(id: number) {
+  return `${getStudentPaymentRoute(id)}/success`
+}
+
+export function getStudentInvoiceRoute(id: number) {
+  return `${studentRoutes.invoices}/${id}`
+}
 
 export const trainerRoutes = {
   dashboard: '/trainer/dashboard',

@@ -49,7 +49,11 @@ const studentCourseItem = {
   label: 'Course',
   path: studentRoutes.course,
   icon: BookOpenCheckIcon,
-  matchPaths: [studentRoutes.packages],
+  matchPaths: [
+    studentRoutes.packages,
+    studentRoutes.checkout,
+    studentRoutes.payments,
+  ],
   description: 'Lihat paket dan course yang sedang Anda ikuti.',
 } satisfies NavigationItem
 

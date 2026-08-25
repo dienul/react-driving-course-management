@@ -18,6 +18,14 @@ const translatedMessages: Record<string, string> = {
     'Sesi Anda telah berakhir. Silakan masuk kembali.',
   'invalid or expired token':
     'Sesi Anda telah berakhir. Silakan masuk kembali.',
+  'student already has an active enrollment':
+    'Anda sudah memiliki course aktif. Selesaikan course tersebut sebelum mendaftar paket baru.',
+  'active enrollment already exists':
+    'Anda sudah memiliki course aktif. Selesaikan course tersebut sebelum mendaftar paket baru.',
+  'payment has already been processed':
+    'Pembayaran ini sudah pernah diproses dan tidak dapat dibayar kembali.',
+  'payment already processed':
+    'Pembayaran ini sudah pernah diproses dan tidak dapat dibayar kembali.',
   'internal server error':
     'Terjadi kendala pada server. Silakan coba kembali beberapa saat lagi.',
 }

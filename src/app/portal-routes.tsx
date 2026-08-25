@@ -1,9 +1,4 @@
-import {
-  BadgeCheckIcon,
-  CircleUserRoundIcon,
-  FileTextIcon,
-  PackageIcon,
-} from 'lucide-react'
+import { BadgeCheckIcon, CircleUserRoundIcon } from 'lucide-react'
 import { Navigate, type RouteObject } from 'react-router'
 
 import { AdminLayout } from '@/components/layout/admin-layout'
@@ -25,6 +20,14 @@ import {
 } from '@/constants/routes'
 import { AdminDashboardPage } from '@/features/admin/pages/admin-dashboard-page'
 import { AdminGroupPage } from '@/features/admin/pages/admin-group-page'
+import { CheckoutPage } from '@/features/student/pages/checkout-page'
+import { InvoiceDetailPage } from '@/features/student/pages/invoice-detail-page'
+import { InvoiceListPage } from '@/features/student/pages/invoice-list-page'
+import { PackageDetailPage } from '@/features/student/pages/package-detail-page'
+import { PackageListPage } from '@/features/student/pages/package-list-page'
+import { PaymentPage } from '@/features/student/pages/payment-page'
+import { PaymentSuccessPage } from '@/features/student/pages/payment-success-page'
+import { StudentCoursePage } from '@/features/student/pages/student-course-page'
 import { StudentDashboardPage } from '@/features/student/pages/student-dashboard-page'
 import { TrainerDashboardPage } from '@/features/trainer/pages/trainer-dashboard-page'
 import { RoleRoute } from '@/routes/role-route'
@@ -46,19 +49,9 @@ function createPlaceholderRoute(item: NavigationItem): RouteObject {
 }
 
 const studentSectionItems: NavigationItem[] = [
-  ...studentNavigation.mobileItems.slice(1),
-  {
-    label: 'Paket Kursus',
-    path: studentRoutes.packages,
-    icon: PackageIcon,
-    description: 'Pilih paket belajar mengemudi yang sesuai kebutuhan Anda.',
-  },
-  {
-    label: 'Invoice',
-    path: studentRoutes.invoices,
-    icon: FileTextIcon,
-    description: 'Lihat dokumen pembayaran course Anda.',
-  },
+  ...studentNavigation.mobileItems
+    .slice(1)
+    .filter((item) => item.path !== studentRoutes.course),
   {
     label: 'Sertifikat',
     path: studentRoutes.certificates,
@@ -93,6 +86,38 @@ export const portalRouteGroups: RouteObject[] = [
           {
             path: 'dashboard',
             element: <StudentDashboardPage />,
+          },
+          {
+            path: 'course',
+            element: <StudentCoursePage />,
+          },
+          {
+            path: 'packages',
+            element: <PackageListPage />,
+          },
+          {
+            path: 'packages/:id',
+            element: <PackageDetailPage />,
+          },
+          {
+            path: 'checkout',
+            element: <CheckoutPage />,
+          },
+          {
+            path: 'payments/:id',
+            element: <PaymentPage />,
+          },
+          {
+            path: 'payments/:id/success',
+            element: <PaymentSuccessPage />,
+          },
+          {
+            path: 'invoices',
+            element: <InvoiceListPage />,
+          },
+          {
+            path: 'invoices/:id',
+            element: <InvoiceDetailPage />,
           },
           ...studentSectionItems.map(createPlaceholderRoute),
         ],

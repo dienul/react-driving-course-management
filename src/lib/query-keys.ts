@@ -6,11 +6,20 @@ export const authKeys = {
 export const studentKeys = {
   all: ['student'] as const,
   packages: () => [...studentKeys.all, 'packages'] as const,
+  package: (id: number) => [...studentKeys.packages(), id] as const,
   enrollments: () => [...studentKeys.all, 'enrollments'] as const,
+  enrollment: (id: number) => [...studentKeys.enrollments(), id] as const,
+  enrollmentPayment: (id: number) =>
+    [...studentKeys.enrollment(id), 'payment'] as const,
+  payments: () => [...studentKeys.all, 'payments'] as const,
+  payment: (id: number) => [...studentKeys.payments(), id] as const,
+  paymentResult: (id: number) =>
+    [...studentKeys.payment(id), 'result'] as const,
   schedules: () => [...studentKeys.all, 'schedules'] as const,
   sessions: () => [...studentKeys.all, 'sessions'] as const,
   skills: () => [...studentKeys.all, 'skills'] as const,
   invoices: () => [...studentKeys.all, 'invoices'] as const,
+  invoice: (id: number) => [...studentKeys.invoices(), id] as const,
   certificates: () => [...studentKeys.all, 'certificates'] as const,
 }
 
