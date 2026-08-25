@@ -41,6 +41,7 @@ import { EditAvailabilityPage } from '@/features/trainer/pages/edit-availability
 import { TrainerAvailabilityPage } from '@/features/trainer/pages/trainer-availability-page'
 import { TrainerDashboardPage } from '@/features/trainer/pages/trainer-dashboard-page'
 import { TrainerProfilePage } from '@/features/trainer/pages/trainer-profile-page'
+import { TrainerReviewsPage } from '@/features/trainer/pages/trainer-reviews-page'
 import { TrainerSchedulePage } from '@/features/trainer/pages/trainer-schedule-page'
 import { TrainerStudentProgressPage } from '@/features/trainer/pages/trainer-student-progress-page'
 import { TrainerTrainingSessionPage } from '@/features/trainer/pages/trainer-training-session-page'
@@ -69,7 +70,8 @@ const trainerSectionItems: NavigationItem[] = [
       (item) =>
         item.path !== trainerRoutes.availability &&
         item.path !== trainerRoutes.profile &&
-        item.path !== trainerRoutes.schedule,
+        item.path !== trainerRoutes.schedule &&
+        item.path !== trainerRoutes.reviews,
     ),
 ]
 
@@ -190,6 +192,10 @@ export const portalRouteGroups: RouteObject[] = [
           {
             path: 'training-sessions/:id/student-progress',
             element: <TrainerStudentProgressPage />,
+          },
+          {
+            path: 'reviews',
+            element: <TrainerReviewsPage />,
           },
           {
             path: 'availability',
