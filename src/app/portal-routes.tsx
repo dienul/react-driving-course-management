@@ -36,7 +36,11 @@ import { StudentProgressHistoryPage } from '@/features/student/pages/student-pro
 import { StudentProgressPage } from '@/features/student/pages/student-progress-page'
 import { StudentSchedulePage } from '@/features/student/pages/student-schedule-page'
 import { TrainingSessionDetailPage } from '@/features/student/pages/training-session-detail-page'
+import { CreateAvailabilityPage } from '@/features/trainer/pages/create-availability-page'
+import { EditAvailabilityPage } from '@/features/trainer/pages/edit-availability-page'
+import { TrainerAvailabilityPage } from '@/features/trainer/pages/trainer-availability-page'
 import { TrainerDashboardPage } from '@/features/trainer/pages/trainer-dashboard-page'
+import { TrainerProfilePage } from '@/features/trainer/pages/trainer-profile-page'
 import { RoleRoute } from '@/routes/role-route'
 import type { NavigationItem } from '@/types/navigation'
 
@@ -56,7 +60,12 @@ function createPlaceholderRoute(item: NavigationItem): RouteObject {
 }
 
 const trainerSectionItems: NavigationItem[] = [
-  ...trainerNavigation.mobileItems.slice(1),
+  ...trainerNavigation.mobileItems
+    .slice(1)
+    .filter(
+      (item) =>
+        item.path !== trainerRoutes.availability && item.path !== trainerRoutes.profile,
+    ),
 ]
 
 const adminSectionItems: NavigationItem[] = [
@@ -164,6 +173,22 @@ export const portalRouteGroups: RouteObject[] = [
           {
             path: 'dashboard',
             element: <TrainerDashboardPage />,
+          },
+          {
+            path: 'availability',
+            element: <TrainerAvailabilityPage />,
+          },
+          {
+            path: 'availability/create',
+            element: <CreateAvailabilityPage />,
+          },
+          {
+            path: 'availability/:id/edit',
+            element: <EditAvailabilityPage />,
+          },
+          {
+            path: 'profile',
+            element: <TrainerProfilePage />,
           },
           ...trainerSectionItems.map(createPlaceholderRoute),
         ],

@@ -30,6 +30,8 @@ const translatedMessages: Record<string, string> = {
     'Anda belum memiliki course aktif. Aktifkan paket kursus sebelum booking jadwal.',
   'trainer already has an overlapping training session':
     'Jadwal tersebut baru saja diambil oleh siswa lain. Silakan pilih jadwal lain.',
+  'availability overlaps an existing trainer schedule':
+    'Jam ketersediaan bertabrakan dengan jadwal mengajar yang sudah ada. Pilih rentang waktu lain.',
   'trainer availability is not published or no longer available':
     'Jadwal trainer sudah tidak tersedia. Silakan pilih slot latihan lainnya.',
   'student already has an unfinished training session':

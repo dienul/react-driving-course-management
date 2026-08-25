@@ -55,9 +55,14 @@ export const trainerRoutes = {
   dashboard: '/trainer/dashboard',
   schedule: '/trainer/schedule',
   availability: '/trainer/availability',
+  availabilityCreate: '/trainer/availability/create',
   reviews: '/trainer/reviews',
   profile: '/trainer/profile',
 } as const
+
+export function getTrainerAvailabilityEditRoute(id: number) {
+  return `${trainerRoutes.availability}/${id}/edit`
+}
 
 export const adminRoutes = {
   dashboard: '/admin/dashboard',

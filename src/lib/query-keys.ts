@@ -33,8 +33,10 @@ export const studentKeys = {
 export const trainerKeys = {
   all: ['trainer'] as const,
   availabilities: () => [...trainerKeys.all, 'availabilities'] as const,
+  availability: (id: number) => [...trainerKeys.availabilities(), id] as const,
   sessions: () => [...trainerKeys.all, 'sessions'] as const,
   reviews: () => [...trainerKeys.all, 'reviews'] as const,
+  reviewSummary: () => [...trainerKeys.reviews(), 'summary'] as const,
 }
 
 export const adminKeys = {
