@@ -47,9 +47,13 @@ export const trainerKeys = {
 export const adminKeys = {
   all: ['admin'] as const,
   students: () => [...adminKeys.all, 'students'] as const,
+  student: (id: number) => [...adminKeys.students(), id] as const,
   trainers: () => [...adminKeys.all, 'trainers'] as const,
+  trainer: (id: number) => [...adminKeys.trainers(), id] as const,
   packages: () => [...adminKeys.all, 'packages'] as const,
   materials: () => [...adminKeys.all, 'materials'] as const,
+  subMaterials: (materialId: number) =>
+    [...adminKeys.materials(), materialId, 'sub-materials'] as const,
   availabilities: () => [...adminKeys.all, 'availabilities'] as const,
   sessions: () => [...adminKeys.all, 'sessions'] as const,
   payments: () => [...adminKeys.all, 'payments'] as const,

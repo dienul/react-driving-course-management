@@ -81,6 +81,7 @@ export const adminRoutes = {
   more: '/admin/more',
   students: '/admin/students',
   trainers: '/admin/trainers',
+  trainerCreate: '/admin/trainers/create',
   packages: '/admin/packages',
   curriculum: '/admin/curriculum',
   availability: '/admin/availability',
@@ -92,6 +93,18 @@ export const adminRoutes = {
   certificates: '/admin/certificates',
   profile: '/admin/profile',
 } as const
+
+export function getAdminStudentRoute(id: number) {
+  return `${adminRoutes.students}/${id}`
+}
+
+export function getAdminTrainerRoute(id: number) {
+  return `${adminRoutes.trainers}/${id}`
+}
+
+export function getAdminTrainerEditRoute(id: number) {
+  return `${getAdminTrainerRoute(id)}/edit`
+}
 
 export const portalRoutes = {
   STUDENT: studentRoutes.dashboard,

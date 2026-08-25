@@ -17,8 +17,18 @@ import {
   studentRoutes,
   trainerRoutes,
 } from '@/constants/routes'
+import { AdminCurriculumPage } from '@/features/admin/pages/admin-curriculum-page'
 import { AdminDashboardPage } from '@/features/admin/pages/admin-dashboard-page'
 import { AdminGroupPage } from '@/features/admin/pages/admin-group-page'
+import { AdminPackagesPage } from '@/features/admin/pages/admin-packages-page'
+import { AdminStudentDetailPage } from '@/features/admin/pages/admin-student-detail-page'
+import { AdminStudentsPage } from '@/features/admin/pages/admin-students-page'
+import { AdminTrainerDetailPage } from '@/features/admin/pages/admin-trainer-detail-page'
+import {
+  AdminCreateTrainerPage,
+  AdminEditTrainerPage,
+} from '@/features/admin/pages/admin-trainer-form-page'
+import { AdminTrainersPage } from '@/features/admin/pages/admin-trainers-page'
 import { CertificateDetailPage } from '@/features/student/pages/certificate-detail-page'
 import { CertificateListPage } from '@/features/student/pages/certificate-list-page'
 import { CheckoutPage } from '@/features/student/pages/checkout-page'
@@ -80,7 +90,15 @@ const adminSectionItems: NavigationItem[] = [
   ...adminOperationsItems,
   ...adminFinanceItems,
   ...adminMoreItems,
-]
+].filter(
+  (item) =>
+    ![
+      adminRoutes.students,
+      adminRoutes.trainers,
+      adminRoutes.packages,
+      adminRoutes.curriculum,
+    ].some((path) => path === item.path),
+)
 
 export const portalRouteGroups: RouteObject[] = [
   {
@@ -232,6 +250,38 @@ export const portalRouteGroups: RouteObject[] = [
           {
             path: 'dashboard',
             element: <AdminDashboardPage />,
+          },
+          {
+            path: 'students',
+            element: <AdminStudentsPage />,
+          },
+          {
+            path: 'students/:id',
+            element: <AdminStudentDetailPage />,
+          },
+          {
+            path: 'trainers',
+            element: <AdminTrainersPage />,
+          },
+          {
+            path: 'trainers/create',
+            element: <AdminCreateTrainerPage />,
+          },
+          {
+            path: 'trainers/:id',
+            element: <AdminTrainerDetailPage />,
+          },
+          {
+            path: 'trainers/:id/edit',
+            element: <AdminEditTrainerPage />,
+          },
+          {
+            path: 'packages',
+            element: <AdminPackagesPage />,
+          },
+          {
+            path: 'curriculum',
+            element: <AdminCurriculumPage />,
           },
           {
             path: 'people',
