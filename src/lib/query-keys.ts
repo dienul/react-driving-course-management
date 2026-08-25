@@ -55,7 +55,11 @@ export const adminKeys = {
   subMaterials: (materialId: number) =>
     [...adminKeys.materials(), materialId, 'sub-materials'] as const,
   availabilities: () => [...adminKeys.all, 'availabilities'] as const,
+  availability: (id: number) => [...adminKeys.availabilities(), id] as const,
   sessions: () => [...adminKeys.all, 'sessions'] as const,
+  session: (id: number) => [...adminKeys.sessions(), id] as const,
+  enrollments: () => [...adminKeys.all, 'enrollments'] as const,
+  enrollment: (id: number) => [...adminKeys.enrollments(), id] as const,
   payments: () => [...adminKeys.all, 'payments'] as const,
   invoices: () => [...adminKeys.all, 'invoices'] as const,
   certificates: () => [...adminKeys.all, 'certificates'] as const,

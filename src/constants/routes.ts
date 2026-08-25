@@ -106,6 +106,22 @@ export function getAdminTrainerEditRoute(id: number) {
   return `${getAdminTrainerRoute(id)}/edit`
 }
 
+export function getAdminAvailabilityRoute(id: number) {
+  return `${adminRoutes.availability}/${id}`
+}
+
+export function getAdminTrainingSessionRoute(id: number) {
+  return `${adminRoutes.trainingSessions}/${id}`
+}
+
+export function getAdminTrainingSessionRescheduleRoute(id: number) {
+  return `${getAdminTrainingSessionRoute(id)}/reschedule`
+}
+
+export function getAdminEnrollmentRoute(id: number) {
+  return `${adminRoutes.enrollments}/${id}`
+}
+
 export const portalRoutes = {
   STUDENT: studentRoutes.dashboard,
   TRAINER: trainerRoutes.dashboard,

@@ -17,10 +17,15 @@ import {
   studentRoutes,
   trainerRoutes,
 } from '@/constants/routes'
+import { AdminAvailabilityDetailPage } from '@/features/admin/pages/admin-availability-detail-page'
+import { AdminAvailabilityPage } from '@/features/admin/pages/admin-availability-page'
 import { AdminCurriculumPage } from '@/features/admin/pages/admin-curriculum-page'
 import { AdminDashboardPage } from '@/features/admin/pages/admin-dashboard-page'
+import { AdminEnrollmentDetailPage } from '@/features/admin/pages/admin-enrollment-detail-page'
+import { AdminEnrollmentsPage } from '@/features/admin/pages/admin-enrollments-page'
 import { AdminGroupPage } from '@/features/admin/pages/admin-group-page'
 import { AdminPackagesPage } from '@/features/admin/pages/admin-packages-page'
+import { AdminRescheduleSessionPage } from '@/features/admin/pages/admin-reschedule-session-page'
 import { AdminStudentDetailPage } from '@/features/admin/pages/admin-student-detail-page'
 import { AdminStudentsPage } from '@/features/admin/pages/admin-students-page'
 import { AdminTrainerDetailPage } from '@/features/admin/pages/admin-trainer-detail-page'
@@ -29,6 +34,8 @@ import {
   AdminEditTrainerPage,
 } from '@/features/admin/pages/admin-trainer-form-page'
 import { AdminTrainersPage } from '@/features/admin/pages/admin-trainers-page'
+import { AdminTrainingSessionDetailPage } from '@/features/admin/pages/admin-training-session-detail-page'
+import { AdminTrainingSessionsPage } from '@/features/admin/pages/admin-training-sessions-page'
 import { CertificateDetailPage } from '@/features/student/pages/certificate-detail-page'
 import { CertificateListPage } from '@/features/student/pages/certificate-list-page'
 import { CheckoutPage } from '@/features/student/pages/checkout-page'
@@ -97,6 +104,9 @@ const adminSectionItems: NavigationItem[] = [
       adminRoutes.trainers,
       adminRoutes.packages,
       adminRoutes.curriculum,
+      adminRoutes.availability,
+      adminRoutes.trainingSessions,
+      adminRoutes.enrollments,
     ].some((path) => path === item.path),
 )
 
@@ -282,6 +292,34 @@ export const portalRouteGroups: RouteObject[] = [
           {
             path: 'curriculum',
             element: <AdminCurriculumPage />,
+          },
+          {
+            path: 'availability',
+            element: <AdminAvailabilityPage />,
+          },
+          {
+            path: 'availability/:id',
+            element: <AdminAvailabilityDetailPage />,
+          },
+          {
+            path: 'training-sessions',
+            element: <AdminTrainingSessionsPage />,
+          },
+          {
+            path: 'training-sessions/:id',
+            element: <AdminTrainingSessionDetailPage />,
+          },
+          {
+            path: 'training-sessions/:id/reschedule',
+            element: <AdminRescheduleSessionPage />,
+          },
+          {
+            path: 'enrollments',
+            element: <AdminEnrollmentsPage />,
+          },
+          {
+            path: 'enrollments/:id',
+            element: <AdminEnrollmentDetailPage />,
           },
           {
             path: 'people',
