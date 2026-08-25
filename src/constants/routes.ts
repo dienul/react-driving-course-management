@@ -8,10 +8,49 @@ export const publicRoutes = {
   notFound: '/404',
 } as const
 
+export const studentRoutes = {
+  dashboard: '/student/dashboard',
+  schedule: '/student/schedule',
+  course: '/student/course',
+  progress: '/student/progress',
+  profile: '/student/profile',
+  packages: '/student/packages',
+  invoices: '/student/invoices',
+  certificates: '/student/certificates',
+} as const
+
+export const trainerRoutes = {
+  dashboard: '/trainer/dashboard',
+  schedule: '/trainer/schedule',
+  availability: '/trainer/availability',
+  reviews: '/trainer/reviews',
+  profile: '/trainer/profile',
+} as const
+
+export const adminRoutes = {
+  dashboard: '/admin/dashboard',
+  people: '/admin/people',
+  operations: '/admin/operations',
+  finance: '/admin/finance',
+  more: '/admin/more',
+  students: '/admin/students',
+  trainers: '/admin/trainers',
+  packages: '/admin/packages',
+  curriculum: '/admin/curriculum',
+  availability: '/admin/availability',
+  trainingSessions: '/admin/training-sessions',
+  enrollments: '/admin/enrollments',
+  payments: '/admin/payments',
+  invoices: '/admin/invoices',
+  reviews: '/admin/reviews',
+  certificates: '/admin/certificates',
+  profile: '/admin/profile',
+} as const
+
 export const portalRoutes = {
-  STUDENT: '/student/dashboard',
-  TRAINER: '/trainer/dashboard',
-  ADMIN: '/admin/dashboard',
+  STUDENT: studentRoutes.dashboard,
+  TRAINER: trainerRoutes.dashboard,
+  ADMIN: adminRoutes.dashboard,
 } as const satisfies Record<UserRole, string>
 
 export function getDashboardRoute(role: UserRole) {

@@ -1,5 +1,5 @@
 import { LogOutIcon, XIcon } from 'lucide-react'
-import { useEffect, useState } from 'react'
+import { type ComponentProps, useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { useNavigate } from 'react-router'
 import { toast } from 'sonner'
@@ -8,7 +8,17 @@ import { Button } from '@/components/ui/button'
 import { publicRoutes } from '@/constants/routes'
 import { useAuth } from '@/hooks/use-auth'
 
-export function LogoutButton() {
+interface LogoutButtonProps {
+  className?: string
+  showLabel?: boolean
+  variant?: ComponentProps<typeof Button>['variant']
+}
+
+export function LogoutButton({
+  className,
+  showLabel = true,
+  variant = 'outline',
+}: LogoutButtonProps) {
   const [isOpen, setIsOpen] = useState(false)
   const { logout } = useAuth()
   const navigate = useNavigate()
@@ -40,9 +50,14 @@ export function LogoutButton() {
 
   return (
     <>
-      <Button variant="outline" onClick={() => setIsOpen(true)}>
+      <Button
+        variant={variant}
+        className={className}
+        aria-label={showLabel ? undefined : 'Keluar dari akun'}
+        onClick={() => setIsOpen(true)}
+      >
         <LogOutIcon aria-hidden="true" />
-        Keluar
+        {showLabel ? 'Keluar' : null}
       </Button>
 
       {isOpen

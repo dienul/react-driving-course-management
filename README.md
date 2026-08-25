@@ -32,11 +32,46 @@ Login menyimpan JWT pada localStorage dengan key
 `driving_course_access_token`, lalu memvalidasi identitas dan role pengguna
 melalui `GET /api/v1/auth/me`.
 
-Dashboard sementara tersedia untuk memverifikasi redirect role:
+## Portal responsif
+
+Ketiga role menggunakan satu aplikasi React dengan layout yang menyesuaikan
+ukuran layar:
+
+- Mobile dan tablet: header mobile serta bottom navigation berisi lima menu.
+- Desktop: sidebar yang dapat diperkecil, topbar, dan area konten yang lebih luas.
+
+### Student
 
 - `/student/dashboard`
+- `/student/schedule`
+- `/student/course`
+- `/student/progress`
+- `/student/profile`
+- `/student/packages`, `/student/invoices`, dan `/student/certificates`.
+
+### Trainer
+
 - `/trainer/dashboard`
-- `/admin/dashboard`
+- `/trainer/schedule`
+- `/trainer/availability`
+- `/trainer/reviews`
+- `/trainer/profile`
+
+### Admin
+
+Navigasi mobile dikelompokkan menjadi Dashboard, People, Operations, Finance,
+dan More. Sidebar desktop menampilkan resource administrasi secara langsung.
+
+- People: `/admin/students`, `/admin/trainers`.
+- Operations: `/admin/packages`, `/admin/curriculum`,
+  `/admin/availability`, `/admin/training-sessions`, `/admin/enrollments`.
+- Finance: `/admin/payments`, `/admin/invoices`.
+- More: `/admin/reviews`, `/admin/certificates`, `/admin/profile`.
+
+Pada Phase 3, halaman resource masih merupakan placeholder. API dan fitur
+bisnis akan ditambahkan bertahap pada phase berikutnya.
+
+## Development proxy
 
 Saat development, request `/api/*` diteruskan melalui proxy Vite menuju
 `VITE_API_BASE_URL`. Ini menghindari masalah CORS ketika frontend dan backend
