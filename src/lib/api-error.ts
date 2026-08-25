@@ -26,6 +26,20 @@ const translatedMessages: Record<string, string> = {
     'Pembayaran ini sudah pernah diproses dan tidak dapat dibayar kembali.',
   'payment already processed':
     'Pembayaran ini sudah pernah diproses dan tidak dapat dibayar kembali.',
+  'student does not have an active enrollment':
+    'Anda belum memiliki course aktif. Aktifkan paket kursus sebelum booking jadwal.',
+  'trainer already has an overlapping training session':
+    'Jadwal tersebut baru saja diambil oleh siswa lain. Silakan pilih jadwal lain.',
+  'trainer availability is not published or no longer available':
+    'Jadwal trainer sudah tidak tersedia. Silakan pilih slot latihan lainnya.',
+  'student already has an unfinished training session':
+    'Anda masih memiliki sesi latihan yang belum selesai. Selesaikan atau ubah sesi tersebut terlebih dahulu.',
+  'no purchased training sessions remain':
+    'Seluruh sesi dalam paket kursus Anda sudah digunakan.',
+  'resource is not in the required state':
+    'Status sesi sudah berubah sehingga tindakan ini tidak dapat dilakukan.',
+  'resource already exists':
+    'Jadwal tersebut sudah tidak tersedia. Silakan pilih jadwal lain.',
   'internal server error':
     'Terjadi kendala pada server. Silakan coba kembali beberapa saat lagi.',
 }

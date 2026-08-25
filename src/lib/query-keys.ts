@@ -16,11 +16,18 @@ export const studentKeys = {
   paymentResult: (id: number) =>
     [...studentKeys.payment(id), 'result'] as const,
   schedules: () => [...studentKeys.all, 'schedules'] as const,
+  schedule: (date?: string) =>
+    [...studentKeys.schedules(), date ?? 'all'] as const,
   sessions: () => [...studentKeys.all, 'sessions'] as const,
+  session: (id: number) => [...studentKeys.sessions(), id] as const,
+  review: (sessionId: number) =>
+    [...studentKeys.session(sessionId), 'review'] as const,
   skills: () => [...studentKeys.all, 'skills'] as const,
+  skillHistory: () => [...studentKeys.skills(), 'history'] as const,
   invoices: () => [...studentKeys.all, 'invoices'] as const,
   invoice: (id: number) => [...studentKeys.invoices(), id] as const,
   certificates: () => [...studentKeys.all, 'certificates'] as const,
+  certificate: (id: number) => [...studentKeys.certificates(), id] as const,
 }
 
 export const trainerKeys = {

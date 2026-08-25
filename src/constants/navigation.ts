@@ -42,6 +42,7 @@ const studentScheduleItem = {
   label: 'Jadwal',
   path: studentRoutes.schedule,
   icon: CalendarClockIcon,
+  matchPaths: [studentRoutes.trainingSessions],
   description: 'Atur dan lihat jadwal latihan mengemudi.',
 } satisfies NavigationItem
 

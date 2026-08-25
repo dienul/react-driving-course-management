@@ -70,6 +70,10 @@ export interface TrainingSession {
   status: TrainingSessionStatus
   actual_started_at: string | null
   actual_completed_at: string | null
+  rescheduled_from_id: number | null
+  cancelled_by: number | null
+  cancellation_reason: string | null
+  cancelled_at: string | null
   created_at: string
   updated_at: string
 }

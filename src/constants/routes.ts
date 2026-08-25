@@ -11,8 +11,10 @@ export const publicRoutes = {
 export const studentRoutes = {
   dashboard: '/student/dashboard',
   schedule: '/student/schedule',
+  trainingSessions: '/student/training-sessions',
   course: '/student/course',
   progress: '/student/progress',
+  progressHistory: '/student/progress/history',
   profile: '/student/profile',
   packages: '/student/packages',
   checkout: '/student/checkout',
@@ -35,6 +37,18 @@ export function getStudentPaymentSuccessRoute(id: number) {
 
 export function getStudentInvoiceRoute(id: number) {
   return `${studentRoutes.invoices}/${id}`
+}
+
+export function getStudentCertificateRoute(id: number) {
+  return `${studentRoutes.certificates}/${id}`
+}
+
+export function getStudentTrainingSessionRoute(id: number) {
+  return `${studentRoutes.trainingSessions}/${id}`
+}
+
+export function getStudentTrainingSessionRescheduleRoute(id: number) {
+  return `${getStudentTrainingSessionRoute(id)}/reschedule`
 }
 
 export const trainerRoutes = {

@@ -1,4 +1,4 @@
-import { BadgeCheckIcon, CircleUserRoundIcon } from 'lucide-react'
+import { CircleUserRoundIcon } from 'lucide-react'
 import { Navigate, type RouteObject } from 'react-router'
 
 import { AdminLayout } from '@/components/layout/admin-layout'
@@ -10,7 +10,6 @@ import {
   adminMoreItems,
   adminOperationsItems,
   adminPeopleItems,
-  studentNavigation,
   trainerNavigation,
 } from '@/constants/navigation'
 import {
@@ -20,6 +19,8 @@ import {
 } from '@/constants/routes'
 import { AdminDashboardPage } from '@/features/admin/pages/admin-dashboard-page'
 import { AdminGroupPage } from '@/features/admin/pages/admin-group-page'
+import { CertificateDetailPage } from '@/features/student/pages/certificate-detail-page'
+import { CertificateListPage } from '@/features/student/pages/certificate-list-page'
 import { CheckoutPage } from '@/features/student/pages/checkout-page'
 import { InvoiceDetailPage } from '@/features/student/pages/invoice-detail-page'
 import { InvoiceListPage } from '@/features/student/pages/invoice-list-page'
@@ -27,8 +28,14 @@ import { PackageDetailPage } from '@/features/student/pages/package-detail-page'
 import { PackageListPage } from '@/features/student/pages/package-list-page'
 import { PaymentPage } from '@/features/student/pages/payment-page'
 import { PaymentSuccessPage } from '@/features/student/pages/payment-success-page'
+import { RescheduleSessionPage } from '@/features/student/pages/reschedule-session-page'
 import { StudentCoursePage } from '@/features/student/pages/student-course-page'
 import { StudentDashboardPage } from '@/features/student/pages/student-dashboard-page'
+import { StudentProfilePage } from '@/features/student/pages/student-profile-page'
+import { StudentProgressHistoryPage } from '@/features/student/pages/student-progress-history-page'
+import { StudentProgressPage } from '@/features/student/pages/student-progress-page'
+import { StudentSchedulePage } from '@/features/student/pages/student-schedule-page'
+import { TrainingSessionDetailPage } from '@/features/student/pages/training-session-detail-page'
 import { TrainerDashboardPage } from '@/features/trainer/pages/trainer-dashboard-page'
 import { RoleRoute } from '@/routes/role-route'
 import type { NavigationItem } from '@/types/navigation'
@@ -47,18 +54,6 @@ function createPlaceholderRoute(item: NavigationItem): RouteObject {
     ),
   }
 }
-
-const studentSectionItems: NavigationItem[] = [
-  ...studentNavigation.mobileItems
-    .slice(1)
-    .filter((item) => item.path !== studentRoutes.course),
-  {
-    label: 'Sertifikat',
-    path: studentRoutes.certificates,
-    icon: BadgeCheckIcon,
-    description: 'Temukan sertifikat kursus yang sudah diterbitkan.',
-  },
-]
 
 const trainerSectionItems: NavigationItem[] = [
   ...trainerNavigation.mobileItems.slice(1),
@@ -86,6 +81,26 @@ export const portalRouteGroups: RouteObject[] = [
           {
             path: 'dashboard',
             element: <StudentDashboardPage />,
+          },
+          {
+            path: 'schedule',
+            element: <StudentSchedulePage />,
+          },
+          {
+            path: 'training-sessions/:id',
+            element: <TrainingSessionDetailPage />,
+          },
+          {
+            path: 'training-sessions/:id/reschedule',
+            element: <RescheduleSessionPage />,
+          },
+          {
+            path: 'progress',
+            element: <StudentProgressPage />,
+          },
+          {
+            path: 'progress/history',
+            element: <StudentProgressHistoryPage />,
           },
           {
             path: 'course',
@@ -119,7 +134,18 @@ export const portalRouteGroups: RouteObject[] = [
             path: 'invoices/:id',
             element: <InvoiceDetailPage />,
           },
-          ...studentSectionItems.map(createPlaceholderRoute),
+          {
+            path: 'certificates',
+            element: <CertificateListPage />,
+          },
+          {
+            path: 'certificates/:id',
+            element: <CertificateDetailPage />,
+          },
+          {
+            path: 'profile',
+            element: <StudentProfilePage />,
+          },
         ],
       },
     ],
