@@ -13,7 +13,7 @@ import { PageTransition } from '@/components/shared/page-transition'
 import { Badge } from '@/components/ui/badge'
 import { Button } from '@/components/ui/button'
 import { Card, CardContent } from '@/components/ui/card'
-import { trainerRoutes } from '@/constants/routes'
+import { getTrainerTrainingSessionRoute, trainerRoutes } from '@/constants/routes'
 import {
   TrainerEmptyState,
   TrainerErrorState,
@@ -110,7 +110,9 @@ export function TrainerDashboardContent() {
               </div>
             </div>
             <Button asChild size="sm" variant="outline">
-              <Link to={trainerRoutes.schedule}>Lihat jadwal</Link>
+              <Link to={getTrainerTrainingSessionRoute(activeSession.id)}>
+                Kembali ke sesi
+              </Link>
             </Button>
           </div>
         </section>

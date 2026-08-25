@@ -38,6 +38,10 @@ const translatedMessages: Record<string, string> = {
     'Anda masih memiliki sesi latihan yang belum selesai. Selesaikan atau ubah sesi tersebut terlebih dahulu.',
   'no purchased training sessions remain':
     'Seluruh sesi dalam paket kursus Anda sudah digunakan.',
+  'at least one skill assessment is required before completion':
+    'Simpan minimal satu penilaian kemampuan sebelum menyelesaikan sesi.',
+  'a complete session evaluation is required before completion':
+    'Lengkapi dan simpan evaluasi sebelum menyelesaikan sesi latihan.',
   'resource is not in the required state':
     'Status sesi sudah berubah sehingga tindakan ini tidak dapat dilakukan.',
   'resource already exists':

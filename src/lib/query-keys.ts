@@ -35,6 +35,11 @@ export const trainerKeys = {
   availabilities: () => [...trainerKeys.all, 'availabilities'] as const,
   availability: (id: number) => [...trainerKeys.availabilities(), id] as const,
   sessions: () => [...trainerKeys.all, 'sessions'] as const,
+  session: (id: number) => [...trainerKeys.sessions(), id] as const,
+  assessments: (id: number) => [...trainerKeys.session(id), 'assessments'] as const,
+  evaluation: (id: number) => [...trainerKeys.session(id), 'evaluation'] as const,
+  studentProgress: (id: number) =>
+    [...trainerKeys.session(id), 'student-progress'] as const,
   reviews: () => [...trainerKeys.all, 'reviews'] as const,
   reviewSummary: () => [...trainerKeys.reviews(), 'summary'] as const,
 }

@@ -41,6 +41,9 @@ import { EditAvailabilityPage } from '@/features/trainer/pages/edit-availability
 import { TrainerAvailabilityPage } from '@/features/trainer/pages/trainer-availability-page'
 import { TrainerDashboardPage } from '@/features/trainer/pages/trainer-dashboard-page'
 import { TrainerProfilePage } from '@/features/trainer/pages/trainer-profile-page'
+import { TrainerSchedulePage } from '@/features/trainer/pages/trainer-schedule-page'
+import { TrainerStudentProgressPage } from '@/features/trainer/pages/trainer-student-progress-page'
+import { TrainerTrainingSessionPage } from '@/features/trainer/pages/trainer-training-session-page'
 import { RoleRoute } from '@/routes/role-route'
 import type { NavigationItem } from '@/types/navigation'
 
@@ -64,7 +67,9 @@ const trainerSectionItems: NavigationItem[] = [
     .slice(1)
     .filter(
       (item) =>
-        item.path !== trainerRoutes.availability && item.path !== trainerRoutes.profile,
+        item.path !== trainerRoutes.availability &&
+        item.path !== trainerRoutes.profile &&
+        item.path !== trainerRoutes.schedule,
     ),
 ]
 
@@ -173,6 +178,18 @@ export const portalRouteGroups: RouteObject[] = [
           {
             path: 'dashboard',
             element: <TrainerDashboardPage />,
+          },
+          {
+            path: 'schedule',
+            element: <TrainerSchedulePage />,
+          },
+          {
+            path: 'training-sessions/:id',
+            element: <TrainerTrainingSessionPage />,
+          },
+          {
+            path: 'training-sessions/:id/student-progress',
+            element: <TrainerStudentProgressPage />,
           },
           {
             path: 'availability',

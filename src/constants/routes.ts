@@ -54,6 +54,7 @@ export function getStudentTrainingSessionRescheduleRoute(id: number) {
 export const trainerRoutes = {
   dashboard: '/trainer/dashboard',
   schedule: '/trainer/schedule',
+  trainingSessions: '/trainer/training-sessions',
   availability: '/trainer/availability',
   availabilityCreate: '/trainer/availability/create',
   reviews: '/trainer/reviews',
@@ -62,6 +63,14 @@ export const trainerRoutes = {
 
 export function getTrainerAvailabilityEditRoute(id: number) {
   return `${trainerRoutes.availability}/${id}/edit`
+}
+
+export function getTrainerTrainingSessionRoute(id: number) {
+  return `${trainerRoutes.trainingSessions}/${id}`
+}
+
+export function getTrainerStudentProgressRoute(id: number) {
+  return `${getTrainerTrainingSessionRoute(id)}/student-progress`
 }
 
 export const adminRoutes = {
